@@ -3,13 +3,14 @@ import { JSDOM } from 'jsdom'
 
 export default {
   loadFont: (fontFilepath) => TextToSVG.loadSync(fontFilepath),
-  getBase: (engine, glyph = '汉字', options) => engine.getPath(glyph, options),
-  getAnnotation: (engine, text = 'hanzi', options) =>
+  getBase: (engine, glyph = '汉字', options = {}) =>
+    engine.getPath(glyph, options),
+  getAnnotation: (engine, text = 'hanzi', options = {}) =>
     engine.getPath(text, options),
   getData: (doc) => {
-    const svg = new JSDOM(doc).window.document
-    const path = svg.querySelector('path')
+    const { document } = new JSDOM(doc).window
+    const path = document.querySelector('path')
 
-    return path.attributes.getNamedItem('d').value
+    return path.getAttribute('d')
   },
 }

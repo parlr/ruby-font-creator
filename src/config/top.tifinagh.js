@@ -1,5 +1,5 @@
 import path from 'path'
-import layout from '../layouts'
+import layout from '../layouts.js'
 
 export default {
   canvas: { width: 80, height: 80 },
@@ -8,19 +8,18 @@ export default {
     return path.resolve(`./build/${this.fontName}`)
   },
   baseFontFilepath: path.resolve(
-    './resources/fonts/NotoSans/NotoSansTifinagh-Regular.ttf'
+    './resources/fonts/NotoSans/NotoSansTifinagh-Regular.ttf',
   ),
   annotationFontFilepath: path.resolve(
-    './resources/fonts/NotoSans/NotoSans-Regular.hinted.ttf'
+    './resources/fonts/NotoSans/NotoSans-Regular.hinted.ttf',
   ),
   fontName: 'RFC-Tifinagh-regular',
   formats: ['ttf', 'woff2'],
-  inputFiles: './build/**/*.svg',
   workingDir: path.resolve('./build/svg'),
   get layout() {
     return {
       base: layout.base.bottom(this.canvas),
-      annotation: layout.annotation.top(this.canvas)
+      annotation: layout.annotation.top(this.canvas),
     }
-  }
+  },
 }

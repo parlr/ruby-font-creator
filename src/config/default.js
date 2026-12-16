@@ -1,5 +1,5 @@
 import path from 'path'
-import layout from '../layouts'
+import layout from '../layouts.js'
 
 export default {
   canvas: { width: 80, height: 80 },
@@ -10,12 +10,11 @@ export default {
   fontFilepath: path.resolve('./resources/fonts/DroidSansFallbackFull.ttf'),
   fontName: 'ruby-font-creator',
   formats: ['ttf', 'woff2'],
-  inputFiles: './build/**/*.svg',
   workingDir: path.resolve('./build/svg'),
   get layout() {
     return {
       base: layout.base.bottom(this.canvas),
-      annotation: layout.annotation.top(this.canvas)
+      annotation: layout.annotation.top(this.canvas),
     }
-  }
+  },
 }
