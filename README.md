@@ -1,5 +1,4 @@
-[![Build Status](https://travis-ci.org/parlr/ruby-font-creator.svg?branch=master)](https://travis-ci.org/parlr/ruby-font-creator)
-[![Code Climate](https://codeclimate.com/github/parlr/ruby-font-creator/badges/gpa.svg)](https://codeclimate.com/github/parlr/ruby-font-creator)
+[![CI](https://github.com/parlr/ruby-font-creator/actions/workflows/ci.yml/badge.svg)](https://github.com/parlr/ruby-font-creator/actions/workflows/ci.yml)
 
 # Ruby Font Creator
 
@@ -23,9 +22,11 @@ Font creator to help students **learn and read foreign languages faster** by app
 
 ### Install
 
-**Requirements**:  `nodejs`, [`yarn`](http://yarnpkg.com/) or [`npm`](http://npmjs.org/).
+**Requirements**: Node.js 22 or later, [`yarn`](https://classic.yarnpkg.com/) and `curl`.
 
 	yarn install
+	yarn fetch-fonts  # downloads the default base font
+	yarn test
 
 ### Usage
 
