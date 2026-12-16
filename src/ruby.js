@@ -1,15 +1,16 @@
 import TextToSVG from 'text-to-svg'
-import jsdom from 'jsdom'
+import { JSDOM } from 'jsdom'
 
 export default {
-  loadFont: fontFilepath => TextToSVG.loadSync(fontFilepath),
-  getBase: (engine, glyph = '汉字', options) => engine.getPath(glyph, options),
-  getAnnotation: (engine, text = 'hanzi', options) =>
+  loadFont: (fontFilepath) => TextToSVG.loadSync(fontFilepath),
+  getBase: (engine, glyph = '汉字', options = {}) =>
+    engine.getPath(glyph, options),
+  getAnnotation: (engine, text = 'hanzi', options = {}) =>
     engine.getPath(text, options),
-  getData: doc => {
-    const svg = jsdom.jsdom(doc)
-    const path = svg.querySelector('path')
+  getData: (doc) => {
+    const { document } = new JSDOM(doc).window
+    const path = document.querySelector('path')
 
-    return path.attributes.getNamedItem('d').value
-  }
+    return path.getAttribute('d')
+  },
 }

@@ -1,54 +1,30 @@
-import webfont from 'webfont'
 import jsonfile from 'jsonfile'
-import { argv } from 'yargs'
+import yargs from 'yargs'
+import { hideBin } from 'yargs/helpers'
 
-import helpers from './src/helpers'
-import ruby from './src/ruby'
-import svg from './src/svg'
+import font from './src/font.js'
+import helpers from './src/helpers.js'
+import ruby from './src/ruby.js'
 
-function generateSvg(data, config) {
-  const baseEngine = ruby.loadFont(config.baseFontFilepath)
-  const annotationEngine = ruby.loadFont(config.annotationFontFilepath)
-
-  for (let datum = 0; datum < data.length; datum += 1) {
-    const char = data[datum]
-    const svgContent = svg.wrap(
-      ruby.getBase(baseEngine, char.glyph, config.layout.base),
-      ruby.getAnnotation(annotationEngine, char.ruby, config.layout.annotation)
-    )
-
-    const unicode = char.codepoint.replace('U+', 'u')
-    svg.save(`${config.workingDir}/${unicode}-${char.glyph}.svg`, svgContent)
-  }
-}
-
-function buildFont(config) {
-  return webfont({
-    files: config.inputFiles,
-    fontName: config.fontName,
-    startunicode: 0x3400
-  })
-    .then(content => content)
-    .catch(err => console.log(err))
-}
-
-function start(cliArguments) {
-  let config = helpers.setBuildConfig(cliArguments)
+async function start(cliArguments) {
+  let config = await helpers.setBuildConfig(cliArguments)
   config = helpers.setDataSource(config, cliArguments)
   config = helpers.setFontName(config, cliArguments)
 
-  jsonfile.readFile(config.dataSource, (err, data) => {
-    if (err) {
-      throw err
-    }
+  const data = await jsonfile.readFile(config.dataSource)
+  const engines = {
+    base: ruby.loadFont(config.baseFontFilepath),
+    annotation: ruby.loadFont(config.annotationFontFilepath),
+  }
 
-    helpers.prepare(config)
-    generateSvg(data, config)
+  await helpers.prepare(config)
+  font.generateSvg(data, config, engines)
 
-    buildFont(config).then(fontData =>
-      helpers.generateFontFiles(fontData, config)
-    )
-  })
+  const fontData = await font.build(config)
+  await helpers.generateFontFiles(fontData, config)
 }
 
-start(argv)
+start(yargs(hideBin(process.argv)).parse()).catch((error) => {
+  console.error(error)
+  process.exitCode = 1
+})
